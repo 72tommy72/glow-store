@@ -136,7 +136,7 @@ export default function Login() {
                         <p className="text-label-sm font-semibold text-on-surface-variant">{t("authDemoHeading")}</p>
                         <div className="mt-space-xs flex flex-wrap gap-2">
                             <button
-                                className="btn-secondary h-10 flex-1 whitespace-nowrap px-4 text-label-md"
+                                className="h-10 flex-1 whitespace-nowrap rounded-xl border border-outline-variant bg-surface-container-lowest px-4 text-label-md font-semibold text-primary transition-colors hover:border-primary"
                                 disabled={busy}
                                 onClick={() => void quickSignIn(DEMO_ADMIN_EMAIL, "/admin")}
                                 type="button"
@@ -144,7 +144,7 @@ export default function Login() {
                                 {t("authDemoAdmin")}
                             </button>
                             <button
-                                className="btn-secondary h-10 flex-1 whitespace-nowrap px-4 text-label-md"
+                                className="h-10 flex-1 whitespace-nowrap rounded-xl border border-outline-variant bg-surface-container-lowest px-4 text-label-md font-semibold text-primary transition-colors hover:border-primary"
                                 disabled={busy}
                                 onClick={() => void quickSignIn(DEMO_CUSTOMER_EMAIL, "/account")}
                                 type="button"
