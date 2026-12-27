@@ -33,6 +33,9 @@ export const formatDate = (iso: string, locale: "ar" | "en"): string => {
         day: "numeric",
         month: "long",
         year: "numeric",
+        /* The shop's timezone, not the device's: an order placed at 00:15 in
+           Cairo must not read as the previous day on a server in UTC. */
+        timeZone: "Africa/Cairo",
     }).format(date);
 };
 

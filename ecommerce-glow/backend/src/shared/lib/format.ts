@@ -29,11 +29,18 @@ export function formatNumber(value: number): string {
     return new Intl.NumberFormat("ar-EG-u-nu-latn").format(value);
 }
 
-/** Matches `formatDate(iso, "ar")` in the storefront. */
+/**
+ * Matches `formatDate(iso, "ar")` in the storefront.
+ *
+ * The timezone is pinned to the shop's own (Cairo) rather than the server's, so
+ * an invoice printed by a host in UTC carries the same date the customer saw,
+ * and the parity check against the golden file does not depend on where it runs.
+ */
 export function formatDate(date: Date): string {
     return new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
         day: "numeric",
         month: "long",
         year: "numeric",
+        timeZone: "Africa/Cairo",
     }).format(date);
 }
