@@ -14,6 +14,11 @@ import { useCart } from "../state/CartContext";
  * addresses the shopper in the feminine ("مرحباً بعودتكِ") and that register was
  * settled against in phase 1.
  */
+/* Seeded demo accounts (see the storefront seed script). Demo only. */
+const DEMO_PASSWORD = "Demo12345";
+const DEMO_ADMIN_EMAIL = "admin@demo.local";
+const DEMO_CUSTOMER_EMAIL = "customer@demo.local";
+
 export default function Login() {
     const { t } = useLocale();
     const { signIn } = useAuth();
@@ -32,6 +37,25 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
+
+    /**
+     * The shop is a portfolio demo, so the two seeded accounts sign in with one
+     * click: a visitor who does not know the demo logins still sees the console
+     * and the customer area. Nothing is hidden: the credentials are the seeded
+     * demo ones and the note under the buttons says the data is sample data.
+     */
+    const quickSignIn = async (demoEmail: string, destination: string) => {
+        setError("");
+        setBusy(true);
+        try {
+            await signIn(demoEmail, DEMO_PASSWORD);
+            navigate(destination, { replace: true });
+        } catch {
+            setError(t("authErrorGeneric"));
+        } finally {
+            setBusy(false);
+        }
+    };
 
     const submit = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -107,6 +131,29 @@ export default function Login() {
                     <button className="btn-primary mt-1 h-12" disabled={busy} type="submit">
                         {t("authSignIn")}
                     </button>
+
+                    <div className="rounded-2xl border border-outline-variant bg-surface-container-low p-space-sm">
+                        <p className="text-label-sm font-semibold text-on-surface-variant">{t("authDemoHeading")}</p>
+                        <div className="mt-space-xs flex flex-wrap gap-2">
+                            <button
+                                className="btn-secondary h-10 flex-1 whitespace-nowrap px-4 text-label-md"
+                                disabled={busy}
+                                onClick={() => void quickSignIn(DEMO_ADMIN_EMAIL, "/admin")}
+                                type="button"
+                            >
+                                {t("authDemoAdmin")}
+                            </button>
+                            <button
+                                className="btn-secondary h-10 flex-1 whitespace-nowrap px-4 text-label-md"
+                                disabled={busy}
+                                onClick={() => void quickSignIn(DEMO_CUSTOMER_EMAIL, "/account")}
+                                type="button"
+                            >
+                                {t("authDemoCustomer")}
+                            </button>
+                        </div>
+                        <p className="mt-space-xs text-label-sm text-on-surface-variant">{t("authDemoNote")}</p>
+                    </div>
 
                     <p className="text-label-md text-on-surface-variant">
                         {t("authNoAccount")}{" "}

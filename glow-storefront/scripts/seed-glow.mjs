@@ -1178,6 +1178,32 @@ const run = async () => {
         { upsert: true }
     );
 
+    /*
+     * One customer account, because the sign-in screen offers a one-click
+     * "enter as customer" for the demo and it needs an account to land in.
+     * Same published demo password as the owner account.
+     */
+    await db.collection("users").updateOne(
+        { _id: id("6d", 2) },
+        {
+            $set: {
+                userName: "customer",
+                email: "customer@demo.local",
+                password: await bcrypt.hash("Demo12345", 8),
+                role: "user",
+                isConfirmed: true,
+                isLogged: false,
+                status: "offline",
+                isDeleted: false,
+                profileImage: { url: "/images/cat-accessories.jpg", id: "glow/seed/avatar-customer" },
+                providers: [],
+                updatedAt: now,
+            },
+            $setOnInsert: { createdAt: now },
+        },
+        { upsert: true }
+    );
+
     // --- taxonomy ------------------------------------------------------------
     for (const category of CATEGORIES) {
         await db.collection("categories").updateOne(
