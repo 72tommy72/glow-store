@@ -71,5 +71,21 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
         await connectDB();
         serverApp = createApp();
     }
+    /*
+     * The host rewrites every path onto this one entry, so the requested path
+     * arrives as the `path` query parameter. Put it back before Express routes,
+     * or every request would be answered as "/api/index.js".
+     */
+    const url = req.url ?? "/";
+    const mark = url.indexOf("?");
+    if (mark !== -1) {
+        const params = new URLSearchParams(url.slice(mark + 1));
+        const original = params.get("path");
+        if (original !== null) {
+            params.delete("path");
+            const rest = params.toString();
+            req.url = `/${original}${rest ? `?${rest}` : ""}`;
+        }
+    }
     serverApp(req as never, res as never);
 }
