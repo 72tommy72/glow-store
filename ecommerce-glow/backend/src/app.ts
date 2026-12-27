@@ -1,4 +1,7 @@
 import express, { type Express, type RequestHandler } from "express";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { connectDB } from "./config/database.js";
+import { assertRequiredEnv } from "./config/env.js";
 import morgan from "morgan";
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "../docs/index.js";
@@ -53,3 +56,20 @@ export const createApp = (): Express => {
 
     return app;
 };
+
+/*
+ * Default export for hosts that treat this module as the server entry point.
+ * Vercel's Node builder picks src/app as the function and requires a default
+ * export that is a request listener; this is that listener. It boots the app
+ * (and the database connection) once per warm instance and then reuses it.
+ */
+let serverApp: Express | null = null;
+
+export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+    if (!serverApp) {
+        assertRequiredEnv();
+        await connectDB();
+        serverApp = createApp();
+    }
+    serverApp(req as never, res as never);
+}
