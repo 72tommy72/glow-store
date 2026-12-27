@@ -1,10 +1,8 @@
 /**
- * Serverless entry point: the Express application mounted on one catch-all
- * function. A catch-all (rather than a single file plus a rewrite) is what keeps
- * the request path intact, so Express still sees /product and /order rather
- * than the function's own file path. `npm run build` compiles src/ to dist/
- * first, and the compiled app is created once per warm instance so the MongoDB
- * connection is reused instead of reopened on every request.
+ * Serverless entry point: the Express application mounted on a single function.
+ * `npm run build` compiles src/ to dist/ first, so this file only wires the
+ * compiled app into a request handler and keeps one instance (and one database
+ * connection) across warm invocations.
  */
 import serverless from "serverless-http";
 import { createApp } from "../dist/src/app.js";
@@ -20,6 +18,7 @@ const bootstrap = async () => {
 };
 
 export default async (req, res) => {
+    console.log("GLOW-PATH", req.method, req.url, req.headers["x-vercel-original-path"] ?? "-");
     if (!handler) await bootstrap();
     return handler(req, res);
 };
