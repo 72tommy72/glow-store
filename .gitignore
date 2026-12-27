@@ -1,0 +1,19 @@
+# Dependencies and build output are rebuilt by the host, never pushed.
+node_modules/
+dist/
+dist-ssr/
+
+# Secrets. Every variable is documented in .env.example instead.
+.env
+.env.local
+.env.*.local
+
+# Runtime artefacts that belong to the server, not the repository.
+ecommerce-glow/backend/storage/
+ecommerce-glow/backend/logs/
+*.log
+
+# Editor and OS noise.
+.DS_Store
+.idea/
+.vscode/

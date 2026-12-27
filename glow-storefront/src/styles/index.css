@@ -1,0 +1,123 @@
+@import "./fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base
+   The document is RTL by default (index.html). Language switching only swaps
+   the font stack and the lang attribute; it never changes direction, because
+   English copy sits inside the same right-aligned document in the designs'
+   own bilingual pages.
+   --------------------------------------------------------------------------- */
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-surface text-on-surface font-sans antialiased;
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    /* Latin runs inside Arabic copy need the Latin face, and vice versa. */
+    html[lang="en"] body,
+    html[lang="en"] input,
+    html[lang="en"] button {
+        @apply font-latin;
+    }
+
+    /* Arabic has no letter case: uppercase and wide tracking break the joined
+       script, so the micro-label conventions only apply to Latin runs. */
+    html[lang="ar"] .uppercase {
+        text-transform: none;
+    }
+
+    html[lang="ar"] .tracking-widest,
+    html[lang="ar"] .tracking-wider {
+        letter-spacing: normal;
+    }
+
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-primary;
+    }
+
+    ::selection {
+        @apply bg-primary-container text-on-primary;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Directional icons (chevrons, arrows) encode a reading direction, so they
+       mirror with the document rather than with a per-element variant. This is
+       the only direction-aware rule in the stylesheet; every layout offset uses
+       logical properties instead. */
+    [dir="rtl"] .dir-flip {
+        transform: scaleX(-1);
+    }
+}
+
+@layer components {
+    /* Section frame: 1440px max with the design's 16/24px gutters. */
+    .container-glow {
+        @apply mx-auto w-full max-w-container-max px-gutter-mobile md:px-margin;
+    }
+
+    /* The two card recipes that carry most of the interface. */
+    .card-soft {
+        @apply rounded-2xl bg-surface-container-lowest shadow-sm;
+    }
+    .card-raised {
+        @apply rounded-2xl bg-surface-container-lowest shadow-md;
+    }
+
+    /* Primary CTA: coral pill with the export's CTA lift. */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary-container
+            px-6 py-3 text-label-lg text-on-primary shadow-cta transition
+            hover:shadow-cta-hover active:scale-[0.99] disabled:opacity-50;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-secondary-container
+            px-6 py-3 text-label-lg text-on-secondary-container transition
+            hover:bg-secondary-fixed active:scale-[0.99] disabled:opacity-50;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2
+            text-label-md text-on-surface-variant transition hover:bg-surface-container
+            disabled:opacity-50;
+    }
+
+    /* Product media keeps a fixed 4:5 frame so grids never reflow. */
+    .media-4-5 {
+        @apply relative overflow-hidden rounded-xl bg-surface-container;
+        aspect-ratio: 4 / 5;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-label-sm;
+    }
+}
+
+/* Motion is decoration; honour the preference. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

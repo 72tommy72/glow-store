@@ -1,0 +1,18 @@
+# Local development database only.
+services:
+  db:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      # 27020 on the host: clear of the other projects and of a default install.
+      - "27020:27017"
+    volumes:
+      - glow_db_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  glow_db_data:

@@ -1,0 +1,1159 @@
+{
+    "_comment": "Every image the storefront shows is declared here, once. src/design/images.ts refuses to run when a page repeats a file, when a category tile is not category photography, or when a product borrows another product's photograph. scripts/check-images.mjs enforces the same rules in the build, plus the on-disk check. Every asset carries brandMark; the check refuses to run when any asset is marked true, because a legible third-party mark is a trademark problem, not a styling choice.",
+    "assets": [
+        {
+            "file": "category-accessories.jpg",
+            "kind": "category",
+            "pexels": 29502496,
+            "photographer": "not recorded",
+            "subject": "Gold jewellery arranged on a warm cream ground",
+            "brandMark": false
+        },
+        {
+            "file": "category-bags.jpg",
+            "kind": "category",
+            "pexels": 7406091,
+            "photographer": "Pavel Danilyuk",
+            "subject": "A Woman Wearing a Swimwear Carrying Her Bag on a Beach",
+            "brandMark": false
+        },
+        {
+            "file": "category-makeup.jpg",
+            "kind": "category",
+            "pexels": 7256102,
+            "photographer": "not recorded",
+            "subject": "Foundation, lipstick and an open compact on a warm peach ground",
+            "brandMark": false
+        },
+        {
+            "file": "category-skincare.jpg",
+            "kind": "category",
+            "pexels": 8167169,
+            "photographer": "not recorded",
+            "subject": "Unlabelled cream jar on sand beside driftwood",
+            "brandMark": false
+        },
+        {
+            "file": "editorial-sun.jpg",
+            "kind": "editorial",
+            "pexels": 29502924,
+            "photographer": "not recorded",
+            "subject": "Gold pendant and hoops on a warm cream ground",
+            "brandMark": false
+        },
+        {
+            "file": "hero-summer.jpg",
+            "kind": "editorial",
+            "pexels": 11881577,
+            "photographer": "not recorded",
+            "subject": "Woman in a white dress walking between straw parasols on sand",
+            "brandMark": false
+        },
+        {
+            "file": "p-bracelet.jpg",
+            "kind": "product",
+            "pexels": 12194332,
+            "photographer": "Melike B",
+            "subject": "Gold Bracelet in Close Up Shot",
+            "brandMark": false
+        },
+        {
+            "file": "p-cleanser.jpg",
+            "kind": "product",
+            "pexels": 2587177,
+            "photographer": "not recorded",
+            "subject": "Photo Of Bottle",
+            "brandMark": false
+        },
+        {
+            "file": "p-clutch.jpg",
+            "kind": "product",
+            "pexels": 28028348,
+            "photographer": "Gül Işık",
+            "subject": "An orange leather pouch on a warm plaster ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-earrings.jpg",
+            "kind": "product",
+            "pexels": 4155249,
+            "photographer": "Lum3n",
+            "subject": "Gold Bangle on Leopard Cloth",
+            "brandMark": false
+        },
+        {
+            "file": "p-face-cream.jpg",
+            "kind": "product",
+            "pexels": 4841455,
+            "photographer": "Misolo Cosmetic",
+            "subject": "White and Brown Plastic Bottle on White Flowers",
+            "brandMark": false
+        },
+        {
+            "file": "p-foundation.jpg",
+            "kind": "product",
+            "pexels": 7797009,
+            "photographer": "Alesia Kozik",
+            "subject": "bottles on a gold tray with a leaf, warm beige",
+            "brandMark": false
+        },
+        {
+            "file": "p-lipstick.jpg",
+            "kind": "product",
+            "pexels": 7256096,
+            "photographer": "not recorded",
+            "subject": "three lipstick bullets on a warm white ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-necklace.jpg",
+            "kind": "product",
+            "pexels": 14111400,
+            "photographer": "The Glorious Studio",
+            "subject": "Gold Necklace Jewelry in Close-up Photography",
+            "brandMark": false
+        },
+        {
+            "file": "p-serum.jpg",
+            "kind": "product",
+            "pexels": 29977128,
+            "photographer": "Pexels User",
+            "subject": "Vitamin C Serum Bottle with Modern Minimalist Design",
+            "brandMark": false
+        },
+        {
+            "file": "p-straw-bag.jpg",
+            "kind": "product",
+            "pexels": 16724370,
+            "photographer": "Elena Skoblova",
+            "subject": "A crocheted straw bag with a ring handle beside pale ranunculus on white linen",
+            "brandMark": false
+        },
+        {
+            "file": "p-summer-bag.jpg",
+            "kind": "product",
+            "pexels": 8356224,
+            "photographer": "Marina M",
+            "subject": "straw bag with white flowers on a warm beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-sunglasses.jpg",
+            "kind": "product",
+            "pexels": 8360292,
+            "photographer": "Viany J. Jimenez",
+            "subject": "Black acetate sunglasses on a warm off-white ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-sunscreen.jpg",
+            "kind": "product",
+            "pexels": 4938451,
+            "photographer": "kaboompics",
+            "subject": "Pink Soft Tube Hand Cream on White Surface",
+            "brandMark": false
+        },
+        {
+            "file": "p-tote.jpg",
+            "kind": "product",
+            "pexels": 35685400,
+            "photographer": "Daniel & Hannah Snipes",
+            "subject": "A canvas tote with riveted leather handle fittings on a pale ground",
+            "brandMark": false
+        },
+        {
+            "file": "category-perfume.jpg",
+            "kind": "category",
+            "pexels": 8361545,
+            "photographer": "not recorded",
+            "subject": "Clear perfume bottle on sand in warm daylight",
+            "brandMark": false
+        },
+        {
+            "file": "category-candles-incense.jpg",
+            "kind": "category",
+            "pexels": 6755752,
+            "photographer": "not recorded",
+            "subject": "Unlit candle in a glass jar with dried lavender and star anise on cream linen",
+            "brandMark": false
+        },
+        {
+            "file": "category-tools.jpg",
+            "kind": "category",
+            "pexels": 7382909,
+            "photographer": "not recorded",
+            "subject": "Wooden brush, make-up brushes and cotton pads on a warm wood table",
+            "brandMark": false
+        },
+        {
+            "file": "category-gifts-sets.jpg",
+            "kind": "category",
+            "pexels": 7055168,
+            "photographer": "not recorded",
+            "subject": "Wrapped soap bars with dried roses on a warm sand ground",
+            "brandMark": false
+        },
+        {
+            "file": "category-hair.jpg",
+            "kind": "category",
+            "pexels": 7796752,
+            "photographer": "not recorded",
+            "subject": "Amber dropper bottle with wooden brushes on warm sand",
+            "brandMark": false
+        },
+        {
+            "file": "category-body.jpg",
+            "kind": "category",
+            "pexels": 4959884,
+            "photographer": "not recorded",
+            "subject": "Hand applying cream to a shoulder",
+            "brandMark": false
+        },
+        {
+            "file": "category-nails.jpg",
+            "kind": "category",
+            "pexels": 17010953,
+            "photographer": "not recorded",
+            "subject": "Manicure in progress",
+            "brandMark": false
+        },
+        {
+            "file": "editorial-boardwalk.jpg",
+            "kind": "editorial",
+            "pexels": null,
+            "photographer": "not recorded",
+            "subject": "Straw bag on the shore in midday light, store product photograph",
+            "brandMark": false,
+            "note": "Reuses the straw bag product shot as the coastal editorial card"
+        },
+        {
+            "file": "editorial-surf.jpg",
+            "kind": "editorial",
+            "pexels": 12025443,
+            "photographer": "not recorded",
+            "subject": "Straw tote on a warm cream ground, product photograph",
+            "brandMark": false
+        },
+        {
+            "file": "p-bag-black-tote.jpg",
+            "kind": "product",
+            "pexels": 22434770,
+            "photographer": "not recorded",
+            "subject": "black leather top-handle bag on a pale warm ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-bag-pink-tote.jpg",
+            "kind": "product",
+            "pexels": 5706269,
+            "photographer": "not recorded",
+            "subject": "pink leather bag on a soft plinth",
+            "brandMark": false
+        },
+        {
+            "file": "p-bag-tan-satchel.jpg",
+            "kind": "product",
+            "pexels": 23223854,
+            "photographer": "Muneeb Malhotra",
+            "subject": "tan leather bag on a warm peach ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-necklace-set.jpg",
+            "kind": "product",
+            "pexels": 26570970,
+            "photographer": "not recorded",
+            "subject": "Necklace and earring set",
+            "brandMark": false
+        },
+        {
+            "file": "p-ring-gold.jpg",
+            "kind": "product",
+            "pexels": 14466162,
+            "photographer": "not recorded",
+            "subject": "gold ring with a stone on a soft ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-hoops-linen.jpg",
+            "kind": "product",
+            "pexels": 17854910,
+            "photographer": "not recorded",
+            "subject": "Hoop earrings",
+            "brandMark": false
+        },
+        {
+            "file": "p-palette.jpg",
+            "kind": "product",
+            "pexels": 5125191,
+            "photographer": "not recorded",
+            "subject": "neutral eyeshadow palette on warm wood",
+            "brandMark": false
+        },
+        {
+            "file": "p-powder-single.jpg",
+            "kind": "product",
+            "pexels": 40402951,
+            "photographer": "Nda Arsa",
+            "subject": "Open green compact with a soft puff on a warm sand ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-jar-white.jpg",
+            "kind": "product",
+            "pexels": 4841466,
+            "photographer": "Misolo Cosmetic",
+            "subject": "cream jar beside dried pink flowers on beige",
+            "brandMark": false
+        },
+        {
+            "file": "p-dropper-wood.jpg",
+            "kind": "product",
+            "pexels": 8709582,
+            "photographer": "Liana Horodetska",
+            "subject": "An amber glass dropper bottle against a dried palm leaf on a pale ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-cream-jar-petals.jpg",
+            "kind": "product",
+            "pexels": 4841224,
+            "photographer": "not recorded",
+            "subject": "cream jar with yellow mimosa on a warm beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-square.jpg",
+            "kind": "product",
+            "pexels": 15574229,
+            "photographer": "not recorded",
+            "subject": "Square-bottle perfume",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-pink.jpg",
+            "kind": "product",
+            "pexels": 23070578,
+            "photographer": "5t",
+            "subject": "perfume bottle on sand with scattered leaves",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-flacon.jpg",
+            "kind": "product",
+            "pexels": 14882100,
+            "photographer": "Misa S.",
+            "subject": "perfume bottle on a beige knitted throw",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-gold.jpg",
+            "kind": "product",
+            "pexels": 11216292,
+            "photographer": "not recorded",
+            "subject": "amber perfume bottle against a dark ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-sand.jpg",
+            "kind": "product",
+            "pexels": 8361545,
+            "photographer": "not recorded",
+            "subject": "Clear-bottle perfume",
+            "brandMark": false
+        },
+        {
+            "file": "p-perfume-mini.jpg",
+            "kind": "product",
+            "pexels": 7796498,
+            "photographer": "not recorded",
+            "subject": "Mini perfume",
+            "brandMark": false
+        },
+        {
+            "file": "p-candle-cube.jpg",
+            "kind": "product",
+            "pexels": 6805427,
+            "photographer": "kaboompics",
+            "subject": "A white pillar candle burning against dried palm leaves on a warm nude ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-candle-duo.jpg",
+            "kind": "product",
+            "pexels": 7004682,
+            "photographer": "not recorded",
+            "subject": "amber candle jar on a warm beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-candle-green.jpg",
+            "kind": "product",
+            "pexels": 6755742,
+            "photographer": "Vlada Karpovich",
+            "subject": "candle jar on a wooden tray with dried flowers",
+            "brandMark": false
+        },
+        {
+            "file": "p-candle-trio.jpg",
+            "kind": "product",
+            "pexels": 7150991,
+            "photographer": "Diana Agapova",
+            "subject": "lit candle on cream textile beside a letter",
+            "brandMark": false
+        },
+        {
+            "file": "p-incense-bowl.jpg",
+            "kind": "product",
+            "pexels": 6766675,
+            "photographer": "not recorded",
+            "subject": "Incense bowl",
+            "brandMark": false
+        },
+        {
+            "file": "p-candle-amber.jpg",
+            "kind": "product",
+            "pexels": 7796988,
+            "photographer": "Alesia Kozik",
+            "subject": "amber candle on a wood tray with a knitted throw",
+            "brandMark": false
+        },
+        {
+            "file": "p-incense-sticks.jpg",
+            "kind": "product",
+            "pexels": 7303315,
+            "photographer": "not recorded",
+            "subject": "Incense sticks",
+            "brandMark": false
+        },
+        {
+            "file": "p-brushes-row.jpg",
+            "kind": "product",
+            "pexels": 29512614,
+            "photographer": "not recorded",
+            "subject": "make-up brushes in a glass against a warm wall",
+            "brandMark": false
+        },
+        {
+            "file": "p-brushes-set.jpg",
+            "kind": "product",
+            "pexels": 15898030,
+            "photographer": "3456 x 4608",
+            "subject": "brushes in a glass with a rose on a blush ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-brushes-marble.jpg",
+            "kind": "product",
+            "pexels": 7446421,
+            "photographer": "Karen Laårk Boshoff",
+            "subject": "Makeup brushes and dried flowers on a warm sand ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-brush-table.jpg",
+            "kind": "product",
+            "pexels": 7256117,
+            "photographer": "not recorded",
+            "subject": "foundation brush beside powder pans on peach",
+            "brandMark": false
+        },
+        {
+            "file": "p-brush-wood.jpg",
+            "kind": "product",
+            "pexels": 7290670,
+            "photographer": "not recorded",
+            "subject": "brushes and make-up on a warm wood table",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-basket.jpg",
+            "kind": "product",
+            "pexels": 10155373,
+            "photographer": "not recorded",
+            "subject": "Bath gift set",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-red-ribbon.jpg",
+            "kind": "product",
+            "pexels": 5420467,
+            "photographer": "not recorded",
+            "subject": "Gift box of soap bars, a wooden brush and dried roses on linen",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-vials.jpg",
+            "kind": "product",
+            "pexels": 7796167,
+            "photographer": "not recorded",
+            "subject": "Three amber oil bottles in a wooden tray",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-linen.jpg",
+            "kind": "product",
+            "pexels": 8015884,
+            "photographer": "Cup of Couple",
+            "subject": "A linen drawstring pouch standing in a small kraft box on a warm off-white ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-navy-ribbon.jpg",
+            "kind": "product",
+            "pexels": 9594148,
+            "photographer": "Ron Lach",
+            "subject": "kraft gift box with a cream ribbon on beige",
+            "brandMark": false
+        },
+        {
+            "file": "p-gift-bath-set.jpg",
+            "kind": "product",
+            "pexels": 5743190,
+            "photographer": "Pegah Sharifi",
+            "subject": "gift box with soap and bath pieces",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-pump.jpg",
+            "kind": "product",
+            "pexels": 11741343,
+            "photographer": "not recorded",
+            "subject": "Shampoo",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-pumps-pink.jpg",
+            "kind": "product",
+            "pexels": 7814991,
+            "photographer": "Mikhail Nilov",
+            "subject": "white pump bottle casting a shadow on beige",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-tube.jpg",
+            "kind": "product",
+            "pexels": 30236845,
+            "photographer": "not recorded",
+            "subject": "silver cosmetic tube on cream fabric",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-amber.jpg",
+            "kind": "product",
+            "pexels": 6693932,
+            "photographer": "not recorded",
+            "subject": "Hair oil",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-dropper-sand.jpg",
+            "kind": "product",
+            "pexels": 7795850,
+            "photographer": "not recorded",
+            "subject": "Ends serum",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-dropper-leaf.jpg",
+            "kind": "product",
+            "pexels": 7796735,
+            "photographer": "Alesia Kozik",
+            "subject": "An amber glass dropper bottle on round cork coasters against a warm beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-hair-hand-pump.jpg",
+            "kind": "product",
+            "pexels": 6801177,
+            "photographer": "Artem Podrez",
+            "subject": "A cream pump bottle on a gold-trimmed tray against a warm beige wall",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-black-tub.jpg",
+            "kind": "product",
+            "pexels": 6724380,
+            "photographer": "RDNE Stock project",
+            "subject": "bath salt jar on soft beige fabric",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-pump.jpg",
+            "kind": "product",
+            "pexels": 7796979,
+            "photographer": "Alesia Kozik",
+            "subject": "amber pump bottle on a wood tray with dried grass",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-jars-set.jpg",
+            "kind": "product",
+            "pexels": 30345428,
+            "photographer": "Noemí Jiménez",
+            "subject": "cream jar with a gold lid on a beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-oil.jpg",
+            "kind": "product",
+            "pexels": 7038183,
+            "photographer": "Nora Topicals",
+            "subject": "body oil bottle on stone plates in warm light",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-scrub-bowl.jpg",
+            "kind": "product",
+            "pexels": 7795658,
+            "photographer": "not recorded",
+            "subject": "Sugar scrub",
+            "brandMark": false
+        },
+        {
+            "file": "p-body-dry-brush.jpg",
+            "kind": "product",
+            "pexels": 9589408,
+            "photographer": "not recorded",
+            "subject": "Dry body brush",
+            "brandMark": false
+        },
+        {
+            "file": "p-nail-black-pair.jpg",
+            "kind": "product",
+            "pexels": 9627757,
+            "photographer": "not recorded",
+            "subject": "nail polish bottle on a white sheet with lavender",
+            "brandMark": false
+        },
+        {
+            "file": "p-nail-copper.jpg",
+            "kind": "product",
+            "pexels": 10605240,
+            "photographer": "cottonbro studio",
+            "subject": "nail polishes on a table in natural light",
+            "brandMark": false
+        },
+        {
+            "file": "p-nail-green.jpg",
+            "kind": "product",
+            "pexels": 10605235,
+            "photographer": "not recorded",
+            "subject": "polish bottles on a warm vanity",
+            "brandMark": false
+        },
+        {
+            "file": "p-nail-quad.jpg",
+            "kind": "product",
+            "pexels": 29228984,
+            "photographer": "not recorded",
+            "subject": "nail polish bottles arranged in a flat lay",
+            "brandMark": false
+        },
+        {
+            "file": "p-nail-board.jpg",
+            "kind": "product",
+            "pexels": 7796985,
+            "photographer": "Alesia Kozik",
+            "subject": "amber dropper bottle on a warm beige ground",
+            "brandMark": false
+        },
+        {
+            "file": "editorial-scent.jpg",
+            "kind": "editorial",
+            "pexels": 8450543,
+            "photographer": "not recorded",
+            "subject": "Woman spraying perfume on her neck",
+            "brandMark": false
+        }
+    ],
+    "categories": {
+        "bags": "category-bags.jpg",
+        "makeup": "category-makeup.jpg",
+        "skincare": "category-skincare.jpg",
+        "accessories": "category-accessories.jpg",
+        "perfume": "category-perfume.jpg",
+        "candles-incense": "category-candles-incense.jpg",
+        "tools": "category-tools.jpg",
+        "gifts-sets": "category-gifts-sets.jpg",
+        "hair": "category-hair.jpg",
+        "body": "category-body.jpg",
+        "nails": "category-nails.jpg"
+    },
+    "pages": {
+        "home": [
+            {
+                "slot": "hero",
+                "file": "hero-summer.jpg"
+            },
+            {
+                "slot": "category:bags",
+                "file": "category-bags.jpg"
+            },
+            {
+                "slot": "category:makeup",
+                "file": "category-makeup.jpg"
+            },
+            {
+                "slot": "category:skincare",
+                "file": "category-skincare.jpg"
+            },
+            {
+                "slot": "category:accessories",
+                "file": "category-accessories.jpg"
+            },
+            {
+                "slot": "category:perfume",
+                "file": "category-perfume.jpg"
+            },
+            {
+                "slot": "category:candles-incense",
+                "file": "category-candles-incense.jpg"
+            },
+            {
+                "slot": "category:tools",
+                "file": "category-tools.jpg"
+            },
+            {
+                "slot": "category:gifts-sets",
+                "file": "category-gifts-sets.jpg"
+            },
+            {
+                "slot": "category:hair",
+                "file": "category-hair.jpg"
+            },
+            {
+                "slot": "category:body",
+                "file": "category-body.jpg"
+            },
+            {
+                "slot": "category:nails",
+                "file": "category-nails.jpg"
+            },
+            {
+                "slot": "editorial",
+                "file": "editorial-boardwalk.jpg"
+            },
+            {
+                "slot": "editorial:perfume-candles",
+                "file": "editorial-scent.jpg"
+            }
+        ],
+        "login": [
+            {
+                "slot": "panel",
+                "file": "editorial-surf.jpg"
+            }
+        ],
+        "register": [
+            {
+                "slot": "panel",
+                "file": "editorial-sun.jpg"
+            }
+        ]
+    },
+    "products": {
+        "1": {
+            "image": "p-straw-bag.jpg",
+            "gallery": [
+                "p-straw-bag.jpg"
+            ]
+        },
+        "2": {
+            "image": "p-summer-bag.jpg",
+            "gallery": [
+                "p-summer-bag.jpg"
+            ]
+        },
+        "3": {
+            "image": "p-clutch.jpg",
+            "gallery": [
+                "p-clutch.jpg"
+            ]
+        },
+        "4": {
+            "image": "p-tote.jpg",
+            "gallery": [
+                "p-tote.jpg"
+            ]
+        },
+        "5": {
+            "image": "p-lipstick.jpg",
+            "gallery": [
+                "p-lipstick.jpg"
+            ]
+        },
+        "6": {
+            "image": "p-foundation.jpg",
+            "gallery": [
+                "p-foundation.jpg"
+            ]
+        },
+        "9": {
+            "image": "p-serum.jpg",
+            "gallery": [
+                "p-serum.jpg"
+            ]
+        },
+        "10": {
+            "image": "p-face-cream.jpg",
+            "gallery": [
+                "p-face-cream.jpg"
+            ]
+        },
+        "11": {
+            "image": "p-sunscreen.jpg",
+            "gallery": [
+                "p-sunscreen.jpg"
+            ]
+        },
+        "12": {
+            "image": "p-cleanser.jpg",
+            "gallery": [
+                "p-cleanser.jpg"
+            ]
+        },
+        "13": {
+            "image": "p-sunglasses.jpg",
+            "gallery": [
+                "p-sunglasses.jpg"
+            ]
+        },
+        "14": {
+            "image": "p-bracelet.jpg",
+            "gallery": [
+                "p-bracelet.jpg"
+            ]
+        },
+        "15": {
+            "image": "p-earrings.jpg",
+            "gallery": [
+                "p-earrings.jpg"
+            ]
+        },
+        "16": {
+            "image": "p-necklace.jpg",
+            "gallery": [
+                "p-necklace.jpg"
+            ]
+        },
+        "17": {
+            "image": "p-bag-black-tote.jpg",
+            "gallery": [
+                "p-bag-black-tote.jpg"
+            ]
+        },
+        "18": {
+            "image": "p-bag-pink-tote.jpg",
+            "gallery": [
+                "p-bag-pink-tote.jpg"
+            ]
+        },
+        "19": {
+            "image": "p-bag-tan-satchel.jpg",
+            "gallery": [
+                "p-bag-tan-satchel.jpg"
+            ]
+        },
+        "20": {
+            "image": "p-necklace-set.jpg",
+            "gallery": [
+                "p-necklace-set.jpg"
+            ]
+        },
+        "21": {
+            "image": "p-ring-gold.jpg",
+            "gallery": [
+                "p-ring-gold.jpg"
+            ]
+        },
+        "22": {
+            "image": "p-hoops-linen.jpg",
+            "gallery": [
+                "p-hoops-linen.jpg"
+            ]
+        },
+        "23": {
+            "image": "p-palette.jpg",
+            "gallery": [
+                "p-palette.jpg"
+            ]
+        },
+        "24": {
+            "image": "p-powder-single.jpg",
+            "gallery": [
+                "p-powder-single.jpg"
+            ]
+        },
+        "26": {
+            "image": "p-jar-white.jpg",
+            "gallery": [
+                "p-jar-white.jpg"
+            ]
+        },
+        "27": {
+            "image": "p-dropper-wood.jpg",
+            "gallery": [
+                "p-dropper-wood.jpg"
+            ]
+        },
+        "28": {
+            "image": "p-cream-jar-petals.jpg",
+            "gallery": [
+                "p-cream-jar-petals.jpg"
+            ]
+        },
+        "29": {
+            "image": "p-perfume-square.jpg",
+            "gallery": [
+                "p-perfume-square.jpg"
+            ]
+        },
+        "30": {
+            "image": "p-perfume-pink.jpg",
+            "gallery": [
+                "p-perfume-pink.jpg"
+            ]
+        },
+        "31": {
+            "image": "p-perfume-flacon.jpg",
+            "gallery": [
+                "p-perfume-flacon.jpg"
+            ]
+        },
+        "32": {
+            "image": "p-perfume-gold.jpg",
+            "gallery": [
+                "p-perfume-gold.jpg"
+            ]
+        },
+        "34": {
+            "image": "p-perfume-sand.jpg",
+            "gallery": [
+                "p-perfume-sand.jpg"
+            ]
+        },
+        "35": {
+            "image": "p-perfume-mini.jpg",
+            "gallery": [
+                "p-perfume-mini.jpg"
+            ]
+        },
+        "36": {
+            "image": "p-candle-cube.jpg",
+            "gallery": [
+                "p-candle-cube.jpg"
+            ]
+        },
+        "37": {
+            "image": "p-candle-duo.jpg",
+            "gallery": [
+                "p-candle-duo.jpg"
+            ]
+        },
+        "38": {
+            "image": "p-candle-green.jpg",
+            "gallery": [
+                "p-candle-green.jpg"
+            ]
+        },
+        "39": {
+            "image": "p-candle-trio.jpg",
+            "gallery": [
+                "p-candle-trio.jpg"
+            ]
+        },
+        "40": {
+            "image": "p-incense-bowl.jpg",
+            "gallery": [
+                "p-incense-bowl.jpg"
+            ]
+        },
+        "41": {
+            "image": "p-candle-amber.jpg",
+            "gallery": [
+                "p-candle-amber.jpg"
+            ]
+        },
+        "42": {
+            "image": "p-incense-sticks.jpg",
+            "gallery": [
+                "p-incense-sticks.jpg"
+            ]
+        },
+        "43": {
+            "image": "p-brushes-row.jpg",
+            "gallery": [
+                "p-brushes-row.jpg"
+            ]
+        },
+        "44": {
+            "image": "p-brushes-set.jpg",
+            "gallery": [
+                "p-brushes-set.jpg"
+            ]
+        },
+        "45": {
+            "image": "p-brushes-marble.jpg",
+            "gallery": [
+                "p-brushes-marble.jpg"
+            ]
+        },
+        "46": {
+            "image": "p-brush-table.jpg",
+            "gallery": [
+                "p-brush-table.jpg"
+            ]
+        },
+        "47": {
+            "image": "p-brush-wood.jpg",
+            "gallery": [
+                "p-brush-wood.jpg"
+            ]
+        },
+        "50": {
+            "image": "p-gift-basket.jpg",
+            "gallery": [
+                "p-gift-basket.jpg"
+            ]
+        },
+        "51": {
+            "image": "p-gift-red-ribbon.jpg",
+            "gallery": [
+                "p-gift-red-ribbon.jpg"
+            ]
+        },
+        "52": {
+            "image": "p-gift-vials.jpg",
+            "gallery": [
+                "p-gift-vials.jpg"
+            ]
+        },
+        "53": {
+            "image": "p-gift-linen.jpg",
+            "gallery": [
+                "p-gift-linen.jpg"
+            ]
+        },
+        "54": {
+            "image": "p-gift-navy-ribbon.jpg",
+            "gallery": [
+                "p-gift-navy-ribbon.jpg"
+            ]
+        },
+        "55": {
+            "image": "p-gift-bath-set.jpg",
+            "gallery": [
+                "p-gift-bath-set.jpg"
+            ]
+        },
+        "57": {
+            "image": "p-hair-pump.jpg",
+            "gallery": [
+                "p-hair-pump.jpg"
+            ]
+        },
+        "58": {
+            "image": "p-hair-pumps-pink.jpg",
+            "gallery": [
+                "p-hair-pumps-pink.jpg"
+            ]
+        },
+        "59": {
+            "image": "p-hair-tube.jpg",
+            "gallery": [
+                "p-hair-tube.jpg"
+            ]
+        },
+        "60": {
+            "image": "p-hair-amber.jpg",
+            "gallery": [
+                "p-hair-amber.jpg"
+            ]
+        },
+        "61": {
+            "image": "p-hair-dropper-sand.jpg",
+            "gallery": [
+                "p-hair-dropper-sand.jpg"
+            ]
+        },
+        "62": {
+            "image": "p-hair-dropper-leaf.jpg",
+            "gallery": [
+                "p-hair-dropper-leaf.jpg"
+            ]
+        },
+        "63": {
+            "image": "p-hair-hand-pump.jpg",
+            "gallery": [
+                "p-hair-hand-pump.jpg"
+            ]
+        },
+        "64": {
+            "image": "p-body-black-tub.jpg",
+            "gallery": [
+                "p-body-black-tub.jpg"
+            ]
+        },
+        "65": {
+            "image": "p-body-pump.jpg",
+            "gallery": [
+                "p-body-pump.jpg"
+            ]
+        },
+        "66": {
+            "image": "p-body-jars-set.jpg",
+            "gallery": [
+                "p-body-jars-set.jpg"
+            ]
+        },
+        "68": {
+            "image": "p-body-oil.jpg",
+            "gallery": [
+                "p-body-oil.jpg"
+            ]
+        },
+        "69": {
+            "image": "p-body-scrub-bowl.jpg",
+            "gallery": [
+                "p-body-scrub-bowl.jpg"
+            ]
+        },
+        "70": {
+            "image": "p-body-dry-brush.jpg",
+            "gallery": [
+                "p-body-dry-brush.jpg"
+            ]
+        },
+        "71": {
+            "image": "p-nail-black-pair.jpg",
+            "gallery": [
+                "p-nail-black-pair.jpg"
+            ]
+        },
+        "72": {
+            "image": "p-nail-copper.jpg",
+            "gallery": [
+                "p-nail-copper.jpg"
+            ]
+        },
+        "73": {
+            "image": "p-nail-green.jpg",
+            "gallery": [
+                "p-nail-green.jpg"
+            ]
+        },
+        "75": {
+            "image": "p-nail-quad.jpg",
+            "gallery": [
+                "p-nail-quad.jpg"
+            ]
+        },
+        "76": {
+            "image": "p-nail-board.jpg",
+            "gallery": [
+                "p-nail-board.jpg"
+            ]
+        }
+    }
+}

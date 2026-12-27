@@ -1,0 +1,14 @@
+{
+  "name": "glow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Glow store: Express + MongoDB API, React + Vite storefront and admin",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "reset": "node scripts/reset.mjs"
+  }
+}
