@@ -1,5 +1,5 @@
 import { nanoid } from "nanoid";
-import type { FilterQuery } from "mongoose";
+import { Types, type FilterQuery } from "mongoose";
 import { AppError } from "../../shared/appError.js";
 import { buildPageMeta, resolvePage, resolvePageSize } from "../../shared/pagination.js";
 import { env } from "../../config/env.js";
@@ -48,6 +48,24 @@ export interface CatalogFilters extends Record<string, unknown> {
     sort?: unknown;
 }
 
+/**
+ * The reference filters arrive as strings. A plain find casts them; an
+ * aggregation does not, so an id left as a string matched nothing and a price
+ * order combined with a category came back empty. Casting here means both
+ * query paths read the same filter.
+ */
+const toObjectIds = (value: unknown): unknown => {
+    const cast = (item: unknown) =>
+        typeof item === "string" && Types.ObjectId.isValid(item) ? new Types.ObjectId(item) : item;
+
+    if (value && typeof value === "object" && "$in" in (value as Record<string, unknown>)) {
+        const list = (value as { $in: unknown[] }).$in;
+        return { $in: Array.isArray(list) ? list.map(cast) : list };
+    }
+
+    return cast(value);
+};
+
 /** "a,b,c" becomes { $in: [a, b, c] } so the sidebar can multi-select. */
 const toListFilter = (value: unknown): unknown => {
     const ids = String(value)
@@ -79,7 +97,7 @@ const buildFilter = (
     filter.isPublished = { $ne: false };
 
     (["category", "subCategory", "brand"] as const).forEach((field) => {
-        if (filter[field]) filter[field] = toListFilter(filter[field]);
+        if (filter[field]) filter[field] = toObjectIds(toListFilter(filter[field]));
     });
 
     if (keyword) {

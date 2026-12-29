@@ -23,12 +23,6 @@ const SORTS: SortOption[] = [
 
 const PAGE_SIZE = 9;
 
-/** The slider's ceiling: the dearest piece, rounded up to a readable step. */
-const ceilingOf = (price: number | undefined): number => {
-    if (!price || !Number.isFinite(price)) return 5000;
-    return Math.max(500, Math.ceil(price / 500) * 500);
-};
-
 const asNumber = (value: string | null): number | undefined => {
     if (!value) return undefined;
     const parsed = Number(value);
@@ -103,10 +97,6 @@ export default function Products() {
     const rated = useAsync((signal) => api.products({ limit: 1, minRating: 1 }, signal), []);
     const hasRatings = (rated.data?.meta.total ?? rated.data?.items.length ?? 0) > 0;
 
-    /* The dearest piece sets the top of the price slider. */
-    const dearest = useAsync((signal) => api.products({ limit: 1, sort: "price-desc" }, signal), []);
-    const priceCeiling = ceilingOf(dearest.data?.items[0]?.price);
-
     const sortOptions = SORTS.filter((option) => !option.needsRatings || hasRatings);
     /* A link or an old bookmark can still say sort=rating; without reviews that
        order is arbitrary, so the page shows the default instead. */
@@ -175,24 +165,12 @@ export default function Products() {
                 hasRatings={hasRatings}
                 onChange={applyFilters}
                 onClear={clearFilters}
-                priceCeiling={priceCeiling}
-                sort={
-                    <label className="flex items-center gap-2 rounded-full bg-surface-container-low px-4 py-2">
-                        <span className="text-label-sm text-on-surface-variant">{t("sortLabel")}</span>
-                        <select
-                            aria-label={t("sortLabel")}
-                            className="bg-transparent text-label-md text-on-surface outline-none"
-                            onChange={(event) => patch({ sort: event.target.value })}
-                            value={sort}
-                        >
-                            {sortOptions.map((option) => (
-                                <option key={option.key} value={option.key}>
-                                    {t(option.labelKey)}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
-                }
+                onSortChange={(next) => patch({ sort: next })}
+                sort={sort}
+                sortOptions={sortOptions.map((option) => ({
+                    value: option.key,
+                    label: t(option.labelKey),
+                }))}
                 value={filters}
             />
 

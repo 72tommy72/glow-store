@@ -127,6 +127,28 @@ describe("catalogue price order", () => {
         ]);
     });
 
+    it("keeps the pieces when a category and a price order are combined", async () => {
+        const bags = await Category.create({
+            name: "حقائب",
+            slug: "bags",
+            image: { id: "bags", url: "http://x/bags.png" },
+            createdBy: new mongoose.Types.ObjectId(),
+        });
+        await seed({ name: "شنطة قش", price: 1250, category: bags._id });
+        await seed({ name: "زيت أظافر", price: 150 });
+
+        /* The price order runs as an aggregation, which does not cast the
+           string id the query string carries; the list came back empty. */
+        const { products, meta } = await productService.listProducts({
+            category: String(bags._id),
+            sort: "price",
+            limit: 20,
+        });
+
+        expect(meta.total).toBe(1);
+        expect(products.map((product) => product.name)).toEqual(["شنطة قش"]);
+    });
+
     it("filters on the price the card shows, discount included", async () => {
         await seed({ name: "شنطة قش", price: 1250 });
         await seed({ name: "زيت أظافر", price: 150 });
