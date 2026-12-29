@@ -108,6 +108,74 @@
     .chip {
         @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-label-sm;
     }
+
+    /*
+     * Price range handles.
+     *
+     * A native range input cannot be styled with utilities: the thumb is a
+     * pseudo-element the browser owns. Two of them sit on one track, so the
+     * input itself stays transparent and only the thumb takes the pointer;
+     * otherwise the top input would swallow every drag aimed at the other.
+     */
+    .range-input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: transparent;
+        appearance: none;
+        -webkit-appearance: none;
+        pointer-events: none;
+    }
+
+    .range-input::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        pointer-events: auto;
+        height: 1.15rem;
+        width: 1.15rem;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 2px solid #a43c12;
+        box-shadow: 0 1px 4px rgb(40 24 18 / 0.22);
+        cursor: grab;
+        transition: transform 120ms ease;
+    }
+
+    .range-input::-webkit-slider-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.08);
+    }
+
+    .range-input::-moz-range-thumb {
+        pointer-events: auto;
+        height: 1.15rem;
+        width: 1.15rem;
+        border-radius: 9999px;
+        background: #ffffff;
+        border: 2px solid #a43c12;
+        box-shadow: 0 1px 4px rgb(40 24 18 / 0.22);
+        cursor: grab;
+    }
+
+    .range-input::-moz-range-track {
+        background: transparent;
+    }
+
+    .range-input:focus-visible {
+        outline: none;
+    }
+
+    .range-input:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid #a43c12;
+        outline-offset: 2px;
+    }
+
+    .range-input:focus-visible::-moz-range-thumb {
+        outline: 2px solid #a43c12;
+        outline-offset: 2px;
+    }
 }
 
 /* Motion is decoration; honour the preference. */

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Filters, { type FilterState } from "../components/Filters";
 import Icon from "../components/Icon";
@@ -7,14 +7,27 @@ import { useLocale } from "../i18n";
 import { api, type SortKey } from "../lib/api";
 import { useAsync } from "../lib/useAsync";
 
-const SORTS: Array<{ key: SortKey; labelKey: "sortNewest" | "sortPriceAsc" | "sortPriceDesc" | "sortRating" }> = [
+interface SortOption {
+    key: SortKey;
+    labelKey: "sortNewest" | "sortPriceAsc" | "sortPriceDesc" | "sortRating";
+    /** Rating order needs rated products to mean anything. */
+    needsRatings?: boolean;
+}
+
+const SORTS: SortOption[] = [
     { key: "newest", labelKey: "sortNewest" },
     { key: "price-asc", labelKey: "sortPriceAsc" },
     { key: "price-desc", labelKey: "sortPriceDesc" },
-    { key: "rating", labelKey: "sortRating" },
+    { key: "rating", labelKey: "sortRating", needsRatings: true },
 ];
 
 const PAGE_SIZE = 9;
+
+/** The slider's ceiling: the dearest piece, rounded up to a readable step. */
+const ceilingOf = (price: number | undefined): number => {
+    if (!price || !Number.isFinite(price)) return 5000;
+    return Math.max(500, Math.ceil(price / 500) * 500);
+};
 
 const asNumber = (value: string | null): number | undefined => {
     if (!value) return undefined;
@@ -25,7 +38,6 @@ const asNumber = (value: string | null): number | undefined => {
 export default function Products() {
     const { t } = useLocale();
     const [params, setParams] = useSearchParams();
-    const [sheetOpen, setSheetOpen] = useState(false);
 
     /**
      * Filter state lives in the URL, so a filtered view is shareable and the
@@ -44,7 +56,7 @@ export default function Products() {
         [params]
     );
 
-    const sort = (params.get("sort") as SortKey | null) ?? "newest";
+    const requestedSort = (params.get("sort") as SortKey | null) ?? "newest";
     const page = Math.max(1, asNumber(params.get("page")) ?? 1);
     const keyword = params.get("q") ?? undefined;
 
@@ -84,12 +96,21 @@ export default function Products() {
     const categories = useAsync((signal) => api.categories(signal), []);
     const brands = useAsync((signal) => api.brands(signal), []);
 
-    /* One cheap probe decides whether the rating filter is worth showing: ask
-       for a single product rated at least one star. The shop seeds no reviews,
-       so today the answer is none and the block stays out of the rail; the day
-       a review exists it comes back with no code change. */
+    /* One cheap probe decides whether the rating filter and the rating order
+       are worth showing: ask for a single product rated at least one star. The
+       shop seeds no reviews, so today the answer is none and both stay out of
+       the toolbar; the day a review exists they come back with no code change. */
     const rated = useAsync((signal) => api.products({ limit: 1, minRating: 1 }, signal), []);
     const hasRatings = (rated.data?.meta.total ?? rated.data?.items.length ?? 0) > 0;
+
+    /* The dearest piece sets the top of the price slider. */
+    const dearest = useAsync((signal) => api.products({ limit: 1, sort: "price-desc" }, signal), []);
+    const priceCeiling = ceilingOf(dearest.data?.items[0]?.price);
+
+    const sortOptions = SORTS.filter((option) => !option.needsRatings || hasRatings);
+    /* A link or an old bookmark can still say sort=rating; without reviews that
+       order is arbitrary, so the page shows the default instead. */
+    const sort = sortOptions.some((option) => option.key === requestedSort) ? requestedSort : "newest";
 
     const products = useAsync(
         (signal) =>
@@ -119,16 +140,8 @@ export default function Products() {
         ]
     );
 
-    useEffect(() => {
-        document.body.style.overflow = sheetOpen ? "hidden" : "";
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [sheetOpen]);
-
     const total = products.data?.meta.total ?? products.data?.items.length ?? 0;
     const totalPages = products.data?.meta.totalPages ?? products.data?.meta.pages ?? 1;
-    const activeFilters = Object.values(filters).filter((value) => value !== undefined).length;
 
     return (
         <div className="container-glow flex flex-col gap-space-lg py-space-lg">
@@ -151,21 +164,19 @@ export default function Products() {
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    <button
-                        className="inline-flex items-center gap-2 rounded-full bg-surface-container-low px-4 py-2 text-label-md text-on-surface lg:hidden"
-                        onClick={() => setSheetOpen(true)}
-                        type="button"
-                    >
-                        <Icon name="filter" />
-                        {t("filters")}
-                        {activeFilters > 0 && (
-                            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-label-sm text-on-primary">
-                                {activeFilters}
-                            </span>
-                        )}
-                    </button>
+                <p className="text-label-md text-on-surface-variant">
+                    {t("resultsCount", { n: total })}
+                </p>
+            </header>
 
+            <Filters
+                brands={brands.data ?? []}
+                categories={categories.data ?? []}
+                hasRatings={hasRatings}
+                onChange={applyFilters}
+                onClear={clearFilters}
+                priceCeiling={priceCeiling}
+                sort={
                     <label className="flex items-center gap-2 rounded-full bg-surface-container-low px-4 py-2">
                         <span className="text-label-sm text-on-surface-variant">{t("sortLabel")}</span>
                         <select
@@ -174,146 +185,85 @@ export default function Products() {
                             onChange={(event) => patch({ sort: event.target.value })}
                             value={sort}
                         >
-                            {SORTS.map((option) => (
+                            {sortOptions.map((option) => (
                                 <option key={option.key} value={option.key}>
                                     {t(option.labelKey)}
                                 </option>
                             ))}
                         </select>
                     </label>
+                }
+                value={filters}
+            />
+
+            {/* ------------------------------------------------------------ Grid */}
+            {products.error ? (
+                <div className="card-soft flex flex-col items-center gap-space-sm p-space-xl text-center">
+                    <Icon className="text-[28px] text-error" name="close" />
+                    <h2 className="text-headline-sm text-on-surface">{t("errorTitle")}</h2>
+                    <p className="text-body-sm text-on-surface-variant">{t("errorBody")}</p>
+                    <button className="btn-secondary" onClick={products.reload} type="button">
+                        {t("retry")}
+                    </button>
                 </div>
-            </header>
-
-            <p className="text-label-md text-on-surface-variant">
-                {t("resultsCount", { n: total })}
-            </p>
-
-            <div className="flex gap-space-lg">
-                {/* -------------------------------------------------- Filter rail */}
-                <aside className="hidden w-64 shrink-0 lg:block">
-                    <div className="sticky top-[calc(theme(spacing.header-h)+2rem)]">
-                        <Filters
-                            brands={brands.data ?? []}
-                            categories={categories.data ?? []}
-                            hasRatings={hasRatings}
-                            onChange={applyFilters}
-                            onClear={clearFilters}
-                            value={filters}
-                        />
+            ) : products.loading && !products.data ? (
+                <div className="grid grid-cols-2 gap-space-md md:grid-cols-3 xl:grid-cols-4">
+                    {Array.from({ length: 8 }).map((_, index) => (
+                        <div className="media-4-5 animate-pulse rounded-xl bg-surface-container" key={index} />
+                    ))}
+                </div>
+            ) : (products.data?.items.length ?? 0) === 0 ? (
+                <div className="card-soft flex flex-col items-center gap-space-sm p-space-xl text-center">
+                    <Icon className="text-[28px] text-outline" name="search" />
+                    <h2 className="text-headline-sm text-on-surface">{t("emptyTitle")}</h2>
+                    <p className="text-body-sm text-on-surface-variant">{t("emptyBody")}</p>
+                    <button className="btn-secondary" onClick={clearFilters} type="button">
+                        {t("filterClear")}
+                    </button>
+                </div>
+            ) : (
+                <>
+                    <div
+                        className={`grid grid-cols-2 gap-space-md md:grid-cols-3 xl:grid-cols-4 ${
+                            products.loading ? "opacity-60 transition-opacity" : ""
+                        }`}
+                    >
+                        {(products.data?.items ?? []).map((product, index) => (
+                            <ProductCard key={product._id} priority={index < 3} product={product} />
+                        ))}
                     </div>
-                </aside>
 
-                {/* --------------------------------------------------------- Grid */}
-                <div className="min-w-0 flex-1">
-                    {products.error ? (
-                        <div className="card-soft flex flex-col items-center gap-space-sm p-space-xl text-center">
-                            <Icon className="text-[28px] text-error" name="close" />
-                            <h2 className="text-headline-sm text-on-surface">{t("errorTitle")}</h2>
-                            <p className="text-body-sm text-on-surface-variant">{t("errorBody")}</p>
-                            <button className="btn-secondary" onClick={products.reload} type="button">
-                                {t("retry")}
-                            </button>
-                        </div>
-                    ) : products.loading && !products.data ? (
-                        <div className="grid grid-cols-2 gap-space-md md:grid-cols-3">
-                            {Array.from({ length: 6 }).map((_, index) => (
-                                <div className="media-4-5 animate-pulse rounded-xl bg-surface-container" key={index} />
-                            ))}
-                        </div>
-                    ) : (products.data?.items.length ?? 0) === 0 ? (
-                        <div className="card-soft flex flex-col items-center gap-space-sm p-space-xl text-center">
-                            <Icon className="text-[28px] text-outline" name="search" />
-                            <h2 className="text-headline-sm text-on-surface">{t("emptyTitle")}</h2>
-                            <p className="text-body-sm text-on-surface-variant">{t("emptyBody")}</p>
-                            <button className="btn-secondary" onClick={clearFilters} type="button">
-                                {t("filterClear")}
-                            </button>
-                        </div>
-                    ) : (
-                        <>
-                            <div
-                                className={`grid grid-cols-2 gap-space-md md:grid-cols-3 ${
-                                    products.loading ? "opacity-60 transition-opacity" : ""
-                                }`}
-                            >
-                                {(products.data?.items ?? []).map((product, index) => (
-                                    <ProductCard key={product._id} priority={index < 3} product={product} />
-                                ))}
-                            </div>
-
-                            {totalPages > 1 && (
-                                <nav className="mt-space-lg flex items-center justify-center gap-2">
-                                    <button
-                                        className="btn-ghost"
-                                        disabled={page <= 1}
-                                        onClick={() => patch({ page: String(page - 1) })}
-                                        type="button"
-                                    >
-                                        {/* The chevron mirrors with the document; rotating the
-                                            wrapper flips it back so "previous" points backwards
-                                            in both directions. */}
-                                        <span className="inline-flex rotate-180">
-                                            <Icon className="text-[16px]" name="chevron" />
-                                        </span>
-                                        {t("prevPage")}
-                                    </button>
-                                    <span className="text-label-md text-on-surface-variant">
-                                        {page} / {totalPages}
-                                    </span>
-                                    <button
-                                        className="btn-ghost"
-                                        disabled={page >= totalPages}
-                                        onClick={() => patch({ page: String(page + 1) })}
-                                        type="button"
-                                    >
-                                        {t("nextPage")}
-                                        <Icon className="text-[16px]" name="chevron" />
-                                    </button>
-                                </nav>
-                            )}
-                        </>
-                    )}
-                </div>
-            </div>
-
-            {/* ------------------------------------------------ Mobile filter sheet */}
-            {sheetOpen && (
-                <div className="fixed inset-0 z-50 lg:hidden">
-                    <button
-                        aria-label={t("navClose")}
-                        className="absolute inset-0 bg-on-surface/30 backdrop-blur-sm"
-                        onClick={() => setSheetOpen(false)}
-                        type="button"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-3xl bg-surface p-gutter shadow-xl">
-                        <div className="mb-space-md flex items-center justify-between">
-                            <span className="text-headline-sm text-on-surface">{t("filters")}</span>
+                    {totalPages > 1 && (
+                        <nav className="mt-space-lg flex items-center justify-center gap-2">
                             <button
-                                aria-label={t("navClose")}
-                                className="rounded-full p-2 text-on-surface-variant"
-                                onClick={() => setSheetOpen(false)}
+                                className="btn-ghost"
+                                disabled={page <= 1}
+                                onClick={() => patch({ page: String(page - 1) })}
                                 type="button"
                             >
-                                <Icon name="close" />
+                                {/* The chevron mirrors with the document; rotating the
+                                    wrapper flips it back so "previous" points backwards
+                                    in both directions. */}
+                                <span className="inline-flex rotate-180">
+                                    <Icon className="text-[16px]" name="chevron" />
+                                </span>
+                                {t("prevPage")}
                             </button>
-                        </div>
-                        <Filters
-                            brands={brands.data ?? []}
-                            categories={categories.data ?? []}
-                            hasRatings={hasRatings}
-                            onChange={applyFilters}
-                            onClear={clearFilters}
-                            value={filters}
-                        />
-                        <button
-                            className="btn-primary mt-space-md w-full"
-                            onClick={() => setSheetOpen(false)}
-                            type="button"
-                        >
-                            {t("filters")}
-                        </button>
-                    </div>
-                </div>
+                            <span className="text-label-md text-on-surface-variant">
+                                {page} / {totalPages}
+                            </span>
+                            <button
+                                className="btn-ghost"
+                                disabled={page >= totalPages}
+                                onClick={() => patch({ page: String(page + 1) })}
+                                type="button"
+                            >
+                                {t("nextPage")}
+                                <Icon className="text-[16px]" name="chevron" />
+                            </button>
+                        </nav>
+                    )}
+                </>
             )}
         </div>
     );

@@ -12,8 +12,10 @@ import {
     uploadToFolder,
 } from "../../shared/services/cloudStorage.service.js";
 import { categoryRepository } from "../category/category.repository.js";
+import { brandRepository } from "../brand/brand.repository.js";
 import { reviewRepository } from "../review/review.repository.js";
 import { productRepository } from "./product.repository.js";
+import { buildKeywordPatterns } from "./product.search.js";
 import type { IProduct, ProductDocument } from "./product.model.js";
 
 const CLOUD_FOLDER = "Products";
@@ -59,14 +61,17 @@ const toListFilter = (value: unknown): unknown => {
 /**
  * Turns the raw query string into a mongo filter.
  * Unknown keys are dropped later by `strictQuery`.
+ *
+ * A keyword is matched word by word: each word has to appear in the name, the
+ * description, or name the product's category or brand, so "شنطه جلد" finds
+ * the leather bags and typing more words narrows the list instead of emptying
+ * it. `keywordRefs` carries the category and brand ids whose own names matched
+ * the same words — resolved by the caller, because that needs a query.
  */
-const buildFilter = ({
-    keyword,
-    minPrice,
-    maxPrice,
-    minRating,
-    ...rest
-}: CatalogFilters): FilterQuery<IProduct> => {
+const buildFilter = (
+    { keyword, minPrice, maxPrice, minRating, ...rest }: CatalogFilters,
+    keywordRefs: { categoryIds: unknown[]; brandIds: unknown[] } = { categoryIds: [], brandIds: [] }
+): FilterQuery<IProduct> => {
     const filter: Record<string, unknown> = { ...rest };
 
     /* A draft never reaches a public listing, whatever the query string says. */
@@ -78,10 +83,22 @@ const buildFilter = ({
     });
 
     if (keyword) {
-        filter.$or = [
-            { name: { $regex: keyword, $options: "i" } },
-            { description: { $regex: keyword, $options: "i" } },
-        ];
+        const patterns = buildKeywordPatterns(keyword);
+
+        if (patterns.length) {
+            filter.$and = patterns.map((pattern) => ({
+                $or: [
+                    { name: { $regex: pattern } },
+                    { description: { $regex: pattern } },
+                    ...(keywordRefs.categoryIds.length
+                        ? [{ category: { $in: keywordRefs.categoryIds } }]
+                        : []),
+                    ...(keywordRefs.brandIds.length
+                        ? [{ brand: { $in: keywordRefs.brandIds } }]
+                        : []),
+                ],
+            }));
+        }
     }
 
     if (minPrice !== undefined || maxPrice !== undefined) {
@@ -241,9 +258,29 @@ const listProductsByCategory = async (categoryId: ObjectIdLike) => {
 };
 
 export interface ProductListResult {
-    products: ProductDocument[];
+    /** Hydrated documents for a plain find; plain rows for the price order. */
+    products: IProduct[];
     meta: PageMeta;
 }
+
+/**
+ * The sorts the public listing accepts.
+ *
+ * `sort` arrives from the query string, so it is matched against this list
+ * instead of being handed to mongoose: an unknown value falls back to newest
+ * rather than sorting the catalogue by a field nobody asked for. The rating
+ * order carries tie-breakers, because every product of a shop without reviews
+ * shares a rating of zero and the order was otherwise whatever Mongo returned.
+ */
+const SORTS: Record<string, string> = {
+    "-createdAt": "-createdAt",
+    createdAt: "createdAt",
+    price: "price",
+    "-price": "-price",
+    "-averageRating": "-averageRating -soldItems -createdAt",
+};
+
+const resolveSort = (sort: unknown): string => SORTS[String(sort ?? "")] ?? SORTS["-createdAt"];
 
 /**
  * Paginated catalogue listing.
@@ -257,16 +294,40 @@ const listProducts = async ({
     sort,
     ...query
 }: CatalogFilters = {}): Promise<ProductListResult> => {
-    const filter = buildFilter(query);
+    const patterns = query.keyword ? buildKeywordPatterns(String(query.keyword)) : [];
+
+    /* "حقائب" and "جلو" are categories and brands, not product names, so the
+       words are checked against those two collections as well. */
+    const [categoryIds, brandIds] = patterns.length
+        ? await Promise.all([
+              categoryRepository.findIdsMatchingName(patterns),
+              brandRepository.findIdsMatchingName(patterns),
+          ])
+        : [[], []];
+
+    const filter = buildFilter(query, { categoryIds, brandIds });
+    const pageNumber = resolvePage(page);
+    const pageSize = resolvePageSize(limit, env.pagination.productsPerPage);
 
     const [products, total] = await Promise.all([
-        productRepository.findWithQueryOptions({ filter, page, limit, fields, sort }),
+        sort === "price" || sort === "-price"
+            ? productRepository.findByEffectivePrice({
+                  filter,
+                  page: pageNumber,
+                  limit: pageSize,
+                  direction: sort === "price" ? 1 : -1,
+              })
+            : productRepository.findWithQueryOptions({
+                  filter,
+                  page,
+                  limit,
+                  fields,
+                  sort: resolveSort(sort),
+              }),
         productRepository.countDocuments(filter),
     ]);
 
-    const pageSize = resolvePageSize(limit, env.pagination.productsPerPage);
-
-    return { products, meta: buildPageMeta(resolvePage(page), pageSize, total) };
+    return { products, meta: buildPageMeta(pageNumber, pageSize, total) };
 };
 
 const getProduct = async (productId: ObjectIdLike): Promise<ProductDocument> => {
