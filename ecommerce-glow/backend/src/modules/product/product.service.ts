@@ -102,10 +102,23 @@ const buildFilter = (
     }
 
     if (minPrice !== undefined || maxPrice !== undefined) {
-        const price: Record<string, number> = {};
-        if (minPrice !== undefined) price.$gte = Number(minPrice);
-        if (maxPrice !== undefined) price.$lte = Number(maxPrice);
-        filter.price = price;
+        /*
+         * The slider speaks the price on the card, which is the price after
+         * the discount. Filtering the list price instead would hide a 1,520
+         * piece from a "up to 1,600" range because its list price is 1,900.
+         * Mongo can only compare a computed price through $expr.
+         */
+        const effectivePrice = {
+            $multiply: [
+                "$price",
+                { $divide: [{ $subtract: [100, { $ifNull: ["$discount", 0] }] }, 100] },
+            ],
+        };
+
+        const bounds = [];
+        if (minPrice !== undefined) bounds.push({ $gte: [effectivePrice, Number(minPrice)] });
+        if (maxPrice !== undefined) bounds.push({ $lte: [effectivePrice, Number(maxPrice)] });
+        filter.$expr = bounds.length > 1 ? { $and: bounds } : bounds[0];
     }
 
     if (minRating !== undefined) {

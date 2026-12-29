@@ -127,10 +127,20 @@ describe("catalogue price order", () => {
         ]);
     });
 
-    it("keeps the price filter on the list price the slider speaks", async () => {
+    it("filters on the price the card shows, discount included", async () => {
         await seed({ name: "شنطة قش", price: 1250 });
         await seed({ name: "زيت أظافر", price: 150 });
+        /* 1,900 list, 1,520 paid: inside a 1,600 ceiling only after the discount. */
+        await seed({ name: "عطر عنبر", price: 1900, discount: 20 });
 
-        expect(await names({ minPrice: 1000, maxPrice: 2000 })).toEqual(["شنطة قش"]);
+        /* Ordered by the paid price, so the order is not left to ties. */
+        expect(await names({ maxPrice: 1600, sort: "price" })).toEqual([
+            "زيت أظافر",
+            "شنطة قش",
+            "عطر عنبر",
+        ]);
+        expect(await names({ minPrice: 1300, maxPrice: 2000, sort: "price" })).toEqual([
+            "عطر عنبر",
+        ]);
     });
 });
